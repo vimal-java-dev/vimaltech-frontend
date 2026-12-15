@@ -404,10 +404,10 @@ body.dark .accordion-icon {
 /* Visibility gone in dark mode */
 /* Founder & Software Developer */
 
-body.dark p {
+/* body.dark p { */
     /* color: #94a3b8; */
     /* slightly lighter muted color for dark mode reading */
-}
+/* } */
 
 /* Animations */
 @keyframes fadeUp {
