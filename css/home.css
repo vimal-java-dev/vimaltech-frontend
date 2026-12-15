@@ -207,7 +207,7 @@
 .home-hero-copy {
     color: #cbd5e1;
     font: 400 clamp(1rem, 1.8vw, 1.2rem)/1.8 "Outfit", sans-serif;
-    max-width: 790px;
+    /* max-width: 790px; */
     margin: 0 auto;
 }
 
@@ -280,12 +280,12 @@
 
 .arrow-list-saas {
     list-style: none;
-    /* padding-left: 0; */
+    padding-left: 0;
 }
 
 .arrow-list-saas li {
     position: relative;
-    /* padding-left: 0px; */
+    /* padding-left: 24px; */
     /* Makes room for the arrow on the left */
     margin-bottom: 12px;
 }
@@ -298,8 +298,8 @@
     font-weight: 900;
     /* Required for solid icons */
     position: absolute;
-    left: 0;
-    /* top: 2px; */
+    left: 0px;
+    top: 2px;
 }
 
 .home-section {
