@@ -1,10 +1,25 @@
 .body {
-    background: rgba(172, 3, 3, 0.075);
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
+  background: rgba(172, 3, 3, 0.075);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+.faq-font {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.privacy-policy {
+  font-family: "Lexend", sans-serif;
+}
+
+.terms-and-conditions {
+  font-family: "Inter", sans-serif;
+}
+
+.cookies-policy {
+  font-family: "Montserrat", sans-serif;
 }
 
 .body:hover {
@@ -14,17 +29,17 @@
 }
 
 .main-content {
-    min-width: 0;
-    padding: 28px;
-    border: 1px solid rgba(128, 128, 128, 0.25);
-    border-radius: 14px;
-    background: rgba(172, 3, 3, 0.04);
-    box-sizing: border-box;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 14px;
+  background: rgba(172, 3, 3, 0.04);
+  box-sizing: border-box;
 
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        border-color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 /* Styles for the cookie table */
@@ -33,7 +48,7 @@
   overflow-x: auto;
   margin: 1.5rem 0;
   -webkit-overflow-scrolling: touch;
-}   
+}
 
 .cookie-table {
   width: 100%;
@@ -84,6 +99,7 @@
 
 /* Mobile */
 @media (max-width: 768px) {
+
   .cookie-table th,
   .cookie-table td {
     padding: 0.75rem;
