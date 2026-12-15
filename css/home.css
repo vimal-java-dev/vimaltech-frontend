@@ -280,12 +280,12 @@
 
 .arrow-list-saas {
     list-style: none;
-    padding-left: 0;
+    /* padding-left: 0; */
 }
 
 .arrow-list-saas li {
     position: relative;
-    padding-left: 24px;
+    /* padding-left: 0px; */
     /* Makes room for the arrow on the left */
     margin-bottom: 12px;
 }
@@ -299,7 +299,7 @@
     /* Required for solid icons */
     position: absolute;
     left: 0;
-    top: 2px;
+    /* top: 2px; */
 }
 
 .home-section {

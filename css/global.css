@@ -982,8 +982,8 @@ body.dark .section-title {
    ===== Containers & Animations =====
 =================================================== */
 .container {
-    width: 85%;
-    margin: auto;
+    width: min(92%, 1200px);
+    margin-inline: auto;
     padding: 1rem 0;
 }
 
@@ -1960,5 +1960,32 @@ body.dark .navbar.glass-nav.scrolled button#hamburger span {
 
     .navbar button#hamburger {
         display: flex !important;
+    }
+}
+
+/* ===================================================
+   DESKTOP: UNIFIED NAVBAR & CONTENT WIDTH
+   Ensures identical left/right alignment
+=================================================== */
+
+@media (min-width: 1025px) {
+
+    .container,
+    nav.navbar.glass-nav,
+    nav.navbar.glass-nav.hero-scrolled,
+    nav.navbar.glass-nav.scrolled {
+        width: calc(100% - 40px);
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        box-sizing: border-box;
+    }
+
+    nav.navbar.glass-nav,
+    nav.navbar.glass-nav.hero-scrolled,
+    nav.navbar.glass-nav.scrolled {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
     }
 }
