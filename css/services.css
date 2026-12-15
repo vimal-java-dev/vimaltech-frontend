@@ -17,6 +17,10 @@
 
 /* Background alternation for elegance */
 .alt-bg {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
     background: rgba(255, 255, 255, 0.4);
     border-radius: 20px;
     margin-bottom: 2rem;
