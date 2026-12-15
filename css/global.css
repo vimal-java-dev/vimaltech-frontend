@@ -1,5 +1,5 @@
 /* ===================================================
-   ===== Global Styles =====
+   ===== global.css =====
 =================================================== */
 :root {
     --color-bg: #cfcfcf;
@@ -143,7 +143,7 @@ nav.navbar.glass-nav.scrolled {
     right: auto;
     width: calc(100% - 40px);
     max-width: 1200px;
-    margin: 0;
+    margin-top: 10px;
     box-sizing: border-box;
     transform: translateX(-50%);
 }
@@ -198,7 +198,7 @@ body.dark .glass-nav.scrolled {
 }
 
 .glass-nav.scrolled .nav-links li a {
-    color: #475569;
+    color: #000000;
     /* Darker text for better contrast */
 }
 
@@ -314,13 +314,13 @@ body.dark .glass-nav.scrolled .brand-name-vimal {
 }
 
 /* ===== Hamburger: Hidden on Desktop ===== */
-.navbar>div:last-child {
+/* .navbar>div:last-child {
     display: none;
-}
+} */
 
-.hamburger {
+/* .hamburger {
     display: none;
-}
+} */
 
 .nav-links li a {
     text-decoration: none;
@@ -393,9 +393,9 @@ body.dark .dropdown-menu li a:hover {
 }
 
 /* Keep it white if scrolled while in Dark Mode */
-body.dark nav.scrolled .hamburger {
+/* body.dark nav.scrolled .hamburger {
     color: #ffffff;
-}
+} */
 
 /* =========================================
    TABLET RESPONSIVE
@@ -414,6 +414,7 @@ body.dark nav.scrolled .hamburger {
         padding: 0.5rem 1rem;
         box-sizing: border-box;
         transform: none;
+
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -486,30 +487,6 @@ body.dark nav.scrolled .hamburger {
         white-space: nowrap;
         font-size: 1.4rem;
         transition: all 0.3s ease;
-    }
-
-    /* ================================
-       HAMBURGER
-    ================================ */
-    .hamburger {
-        display: block;
-        font-size: 32px;
-        cursor: pointer;
-        color: #ffffff;
-        transition: transform 0.3s ease, color 0.3s ease;
-    }
-
-    nav.scrolled .hamburger {
-        color: #000000;
-    }
-
-    body.dark nav.scrolled .hamburger {
-        color: #ffffff;
-    }
-
-    .hamburger.active {
-        transform: rotate(180deg);
-        font-weight: bolder !important;
     }
 
     /* ================================
@@ -597,6 +574,7 @@ body.dark nav.scrolled .hamburger {
         padding: 0.35rem 0.75rem;
         box-sizing: border-box;
         transform: none;
+
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -620,7 +598,6 @@ body.dark nav.scrolled .hamburger {
         object-fit: contain;
     }
 
-
     .navbar .brand-name {
         position: absolute;
         left: 50%;
@@ -632,11 +609,11 @@ body.dark nav.scrolled .hamburger {
         letter-spacing: 0.5px;
     }
 
-    .navbar .hamburger {
+    /* .navbar .hamburger {
         display: block;
         flex: 0 0 auto;
         margin-left: auto;
-    }
+    } */
 
     .navbar.scrolled {
         top: 10px;
@@ -653,25 +630,6 @@ body.dark nav.scrolled .hamburger {
         height: 30px;
         width: auto;
         object-fit: contain;
-    }
-
-    /* Hamburger Menu */
-    .hamburger {
-        display: block;
-        font-size: 28px;
-        cursor: pointer;
-        color: #ffffff;
-        transition: transform 0.3s ease, color 0.3s ease;
-    }
-
-    /* When the navbar has the 'scrolled' class, make the hamburger black */
-    nav.scrolled .hamburger {
-        color: #000000;
-    }
-
-    .hamburger.active {
-        transform: rotate(180deg);
-        font-weight: bolder !important;
     }
 
     .nav-links {
@@ -764,8 +722,9 @@ body.dark nav.scrolled .hamburger {
 
     /* background: url('/images/hero.png') no-repeat center/cover; */
     overflow: hidden;
-    background: radial-gradient(circle at center, #1e293b, #020617);
+    /* background: radial-gradient(circle at center, #1e293b, #020617); */
     /* Deep, rich tech slate */
+    background: radial-gradient(circle at center, #224c91, #002fff);
 }
 
 body.dark .hero {
@@ -787,7 +746,7 @@ body.dark #particles-js canvas {
     position: absolute;
     width: 100%;
     height: 100%;
-    background: linear-gradient(45deg, rgba(56, 189, 248, 0.1), rgba(0, 0, 0, 0.5));
+    background: linear-gradient(45deg, rgb(56, 191, 248), rgba(255, 180, 180, 0.5));
     z-index: 1;
 }
 
@@ -795,7 +754,10 @@ body.dark #particles-js canvas {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(56, 189, 248, .16), transparent 38%),
+        radial-gradient(ellipse at 85% 75%, rgba(167, 139, 250, .17), transparent 38%),
+        linear-gradient(135deg, #07111f 0%, #101b31 52%, #080f1d 100%);
     /* slightly stronger */
 }
 
@@ -1266,9 +1228,16 @@ body.dark .section-title {
     opacity: 0.7;
 }
 
+.footer-bottom a {
+    /* font-family: 'Montserrat', sans-serif; */
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
 .footer-bottom a:hover {
     color: var(--color-accent);
     font-weight: 600;
+    font-size: 1.2rem;
 }
 
 /* ===== Mobile Responsive ===== */
@@ -1628,8 +1597,8 @@ body.dark .section-title {
     position: fixed;
     bottom: 10px;
     right: 10px;
-    width: 55px;
-    height: 55px;
+    width: 35px;
+    height: 35px;
     border-radius: 50%;
     border: none;
     background: transparent;
@@ -1652,8 +1621,8 @@ body.dark .section-title {
     bottom: 10px;
     left: 10px;
     z-index: 2000;
-    width: 50px;
-    height: 50px;
+    width: 35px;
+    height: 35px;
     border: none;
     outline: none;
     background-color: #bfb5a6;
@@ -1678,13 +1647,29 @@ body.dark .section-title {
     animation: pulse 2s infinite ease-in-out;
 }
 
-/* Stop pulse on hover and add stronger glow */
-#scrollTopBtn:hover {
-    background-color: #e68900;
-    transform: scale(1.1);
-    animation: none;
-    /* stop pulsing */
-    box-shadow: 0 0 18px rgba(255, 152, 0, 0.8);
+/* Hover effect only on devices that support real hover */
+@media (hover: hover) and (pointer: fine) {
+    #scrollTopBtn:hover {
+        background-color: #e68900;
+        transform: scale(1.1);
+        animation: none;
+        /* stop pulsing */
+        box-shadow: 0 0 18px rgba(255, 152, 0, 0.8);
+    }
+}
+
+/* Reset tap highlight on touch devices */
+@media (hover: none) and (pointer: coarse) {
+    #scrollTopBtn:hover {
+        background-color: #bfb5a6;
+        transform: none;
+        animation: pulse 2s infinite ease-in-out;
+        box-shadow: 0 0 8px rgba(255, 152, 0, 0.5);
+    }
+
+    #scrollTopBtn {
+        -webkit-tap-highlight-color: transparent;
+    }
 }
 
 /* Pulse animation */
@@ -1716,4 +1701,264 @@ body.dark #darkModeToggle {
 
 body.dark #darkModeToggle:hover {
     background: #00e1ff;
+}
+
+
+/* ==========================================
+   EXTERNAL WEBSITE LINKS - AI & SEO
+========================================== */
+
+.navbar .external-nav-item {
+    display: flex;
+    align-items: center;
+    margin-left: 5px;
+}
+
+.navbar .external-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.navbar .external-arrow {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.navbar .external-nav-link:hover .external-arrow {
+    transform: translate(2px, -2px);
+}
+
+
+/* ==========================================
+   STATE 1: TRANSPARENT NAVBAR
+   Initial page load
+========================================== */
+
+.navbar.glass-nav:not(.hero-scrolled):not(.scrolled) .external-nav-link {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.navbar.glass-nav:not(.hero-scrolled):not(.scrolled) .external-nav-link:hover {
+    color: #ff7900;
+}
+
+.navbar.glass-nav:not(.hero-scrolled):not(.scrolled) .external-arrow {
+    color: #ff7900;
+}
+
+
+/* ==========================================
+   STATE 2: BLACK NAVBAR
+   First scroll - Inside hero section
+========================================== */
+
+.navbar.glass-nav.hero-scrolled .external-nav-link {
+    color: #ff8a24;
+    background: rgba(255, 121, 0, 0.08);
+    border-color: rgba(255, 121, 0, 0.65);
+}
+
+.navbar.glass-nav.hero-scrolled .external-nav-link:hover {
+    color: #000000;
+    background: #ff7900;
+    border-color: #ff7900;
+    box-shadow: 0 3px 12px rgba(255, 121, 0, 0.2);
+}
+
+.navbar.glass-nav.hero-scrolled .external-arrow {
+    color: #ffffff;
+}
+
+.navbar.glass-nav.hero-scrolled .external-arrow:hover {
+    color: #000000;
+}
+
+/* ==========================================
+   STATE 3: WHITE GLASS NAVBAR
+   Second scroll - Beyond hero section
+========================================== */
+
+.navbar.glass-nav.scrolled .external-nav-link {
+    background: #ff7900;
+    border-color: #ff7900;
+    box-shadow: 0 3px 12px rgba(255, 121, 0, 0.2);
+}
+
+.navbar.glass-nav.scrolled .external-nav-link:hover {
+    color: #c2410c;
+    background: rgba(249, 115, 22, 0.08);
+    border-color: rgba(234, 88, 12, 0.5);
+}
+
+.navbar.glass-nav.scrolled .external-arrow {
+    color: #000000;
+}
+
+.navbar.glass-nav.scrolled .external-arrow:hover {
+    color: #c2410c;
+}
+
+/* ===================================================
+   HAMBURGER MENU - RESPONSIVE
+   Desktop: Hidden
+   Tablet & Mobile: Visible
+=================================================== */
+
+/* ===== Hamburger Wrapper ===== */
+
+.navbar>div.hamburger-wrapper {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 46px;
+    margin-left: auto;
+}
+
+/* ===== Hamburger Button ===== */
+
+.navbar button#hamburger {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px;
+
+    box-shadow: none !important;
+    appearance: none;
+    -webkit-appearance: none;
+
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ===== Three Hamburger Lines ===== */
+
+.navbar button#hamburger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    flex: 0 0 3px;
+
+    border-radius: 3px;
+    background-color: #ffffff;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease,
+        background-color 0.3s ease;
+}
+
+/* ===== State 1: Transparent Navbar ===== */
+
+.navbar.glass-nav:not(.hero-scrolled):not(.scrolled) button#hamburger span {
+    background-color: #ffffff;
+}
+
+/* ===== State 2: Black Navbar ===== */
+
+.navbar.glass-nav.hero-scrolled button#hamburger span {
+    background-color: #ffffff;
+}
+
+/* ===== State 3: White Glass Navbar ===== */
+
+.navbar.glass-nav.scrolled button#hamburger span {
+    background-color: #111111;
+}
+
+/* ===== Dark Mode: White Glass Navbar ===== */
+
+body.dark .navbar.glass-nav.scrolled button#hamburger span {
+    background-color: #ffffff;
+}
+
+/* ===== Active Hamburger: X Animation ===== */
+
+/* ===== Hamburger Active: Reference X Style ===== */
+
+.navbar button#hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(7px);
+}
+
+.navbar button#hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar button#hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-7px);
+}
+
+/* ===== Active Hamburger: Orange Lines ===== */
+/* White X when menu is open */
+.navbar button#hamburger.active span {
+    background-color: #EF5A00 !important;
+}
+
+/* ===== Hover ===== */
+
+.navbar button#hamburger:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ===== Keyboard Focus ===== */
+
+.navbar button#hamburger:focus-visible {
+    outline: 2px solid #ff7900;
+    outline-offset: 3px;
+}
+
+/* ===================================================
+   DESKTOP: HIDE HAMBURGER
+   1025px and above
+=================================================== */
+
+@media (min-width: 1025px) {
+
+    .navbar>div.hamburger-wrapper {
+        display: none !important;
+    }
+
+    .navbar button#hamburger {
+        display: none !important;
+    }
+}
+
+/* ===================================================
+   TABLET & MOBILE: SHOW HAMBURGER
+   Up to 1024px
+=================================================== */
+
+@media (max-width: 1024px) {
+
+    .navbar>div.hamburger-wrapper {
+        display: flex !important;
+    }
+
+    .navbar button#hamburger {
+        display: flex !important;
+    }
 }

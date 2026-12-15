@@ -206,7 +206,7 @@ function updateToggleIcon() {
 /* ===== Navbar Scroll and Logo Controller ===== */
 function updateNavbarAndLogo() {
   const navbar = document.querySelector(".navbar");
-  const hero = document.querySelector(".hero");
+  const hero = document.querySelector(".home-hero, .hero");
   const logo = document.getElementById("site-logo");
 
   if (!navbar || !hero || !logo) return;
@@ -274,6 +274,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // Update the navbar and logo while scrolling
   window.addEventListener("scroll", updateNavbarAndLogo, {
     passive: true,
+  });
+
+  // Recalculate navbar state after the browser restores scroll position
+  window.addEventListener("pageshow", () => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(updateNavbarAndLogo);
+    });
   });
 
   // Checking if initParticles exists before calling it

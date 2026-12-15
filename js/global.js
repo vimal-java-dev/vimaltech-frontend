@@ -20,6 +20,74 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ============================
+     Hamburger Menu Controller
+  ============================ */
+
+  const hamburger = document.getElementById("hamburger");
+  const navLinks = document.getElementById("nav-links");
+
+  if (hamburger && navLinks) {
+
+    // Open / Close menu
+    hamburger.addEventListener("click", () => {
+      const isOpen = hamburger.classList.toggle("active");
+
+      navLinks.classList.toggle("active", isOpen);
+
+      hamburger.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Close menu when a navigation link is selected
+    navLinks.querySelectorAll("a").forEach((link) => {
+
+      link.addEventListener("click", () => {
+
+        // Allow dropdown toggles to work normally
+        if (link.classList.contains("dropdown-toggle")) return;
+
+        hamburger.classList.remove("active");
+        navLinks.classList.remove("active");
+
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.setAttribute("aria-label", "Open navigation menu");
+
+      });
+
+    });
+
+    // Close menu using Escape key
+    document.addEventListener("keydown", (event) => {
+
+      if (event.key === "Escape") {
+
+        hamburger.classList.remove("active");
+        navLinks.classList.remove("active");
+
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.setAttribute("aria-label", "Open navigation menu");
+
+      }
+
+    });
+
+    // Close menu when switching to desktop width
+    window.addEventListener("resize", () => {
+
+      if (window.innerWidth > 1024) {
+
+        hamburger.classList.remove("active");
+        navLinks.classList.remove("active");
+
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.setAttribute("aria-label", "Open navigation menu");
+
+      }
+
+    });
+
+  }
+
+  /* ============================
      Fade-In Animation on Scroll with Perfect Cascade & Staggered Delay
   ============================ */
   const faders = document.querySelectorAll(".fade-in");
@@ -40,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Set animation delay dynamically for cascading effect
         entry.target.style.animationDelay = `${i * 150}ms`;
         entry.target.classList.add("visible");
-        
+
         observer.unobserve(entry.target); // stop observing once visible
       });
     }, appearOptions);

@@ -15,6 +15,12 @@ fetch("/components/header.html")
       .replace(/\/index\.html$/, "")
       .replace(/\/$/, "");
 
+    const homeNavItem = document.querySelector(".home-nav-item");
+
+    if (homeNavItem) {
+      homeNavItem.style.display = cleanCurrent === "" ? "none" : "";
+    }
+
     const navListItems = document.querySelectorAll(".nav-links > li");
 
     navListItems.forEach((li) => {
@@ -31,14 +37,7 @@ fetch("/components/header.html")
       let isCurrentPage = false;
 
       if (cleanHref === "") {
-        if (
-          !cleanCurrent.includes("services") &&
-          !cleanCurrent.includes("portfolio") &&
-          !cleanCurrent.includes("aboutus") &&
-          !cleanCurrent.includes("contactus")
-        ) {
-          isCurrentPage = true;
-        }
+        isCurrentPage = cleanCurrent === "";
       } else {
         if (cleanCurrent.includes(cleanHref)) {
           isCurrentPage = true;
@@ -130,18 +129,25 @@ fetch("/components/header.html")
     /* ==========================================
        HAMBURGER MENU (MOBILE FIXES APPLIED)
     ========================================== */
+
+    /* ==========================================
+       HAMBURGER MENU
+    ========================================== */
     if (hamburger && navLinks) {
-      // 1. Toggle menu on click
+
+      // Toggle menu on click
       hamburger.addEventListener("click", () => {
-        navLinks.classList.toggle("active");
-        hamburger.classList.toggle("active");
-        navLinks.classList.toggle("open");
-        hamburger.textContent = navLinks.classList.contains("active")
-          ? "✕"
-          : "☰";
+        const isOpen = !navLinks.classList.contains("active");
+
+        navLinks.classList.toggle("active", isOpen);
+        navLinks.classList.toggle("open", isOpen);
+        hamburger.classList.toggle("active", isOpen);
+
+        // Keep accessibility state synchronized
+        hamburger.setAttribute("aria-expanded", String(isOpen));
       });
 
-      // 2. NEW FIX: Close menu when clicking outside
+      // Close menu when clicking outside
       document.addEventListener("click", (e) => {
         const isClickInsideNav = navLinks.contains(e.target);
         const isClickOnHamburger = hamburger.contains(e.target);
@@ -151,33 +157,48 @@ fetch("/components/header.html")
           !isClickInsideNav &&
           !isClickOnHamburger
         ) {
-          navLinks.classList.remove("active");
-          navLinks.classList.remove("open");
+          navLinks.classList.remove("active", "open");
           hamburger.classList.remove("active");
-          hamburger.textContent = "☰";
+          hamburger.setAttribute("aria-expanded", "false");
         }
       });
 
-      // 3. NEW FIX: Close menu when any anchor link (like a #link) is clicked
-      const allNavAnchors = document.querySelectorAll(".nav-links a");
+      // Close menu when a navigation link is clicked
+      const allNavAnchors = navLinks.querySelectorAll("a");
+
       allNavAnchors.forEach((link) => {
         link.addEventListener("click", (e) => {
-          // If they clicked the dropdown toggle on mobile, ignore it so the submenu can open
+
+          // Keep mobile dropdown toggles working
           if (
-            e.target.classList.contains("dropdown-toggle") &&
+            e.target.closest(".dropdown-toggle") &&
             window.innerWidth <= 1024
           ) {
             return;
           }
 
-          // Otherwise, close the main menu
-          if (navLinks.classList.contains("active")) {
-            navLinks.classList.remove("active");
-            navLinks.classList.remove("open");
-            hamburger.classList.remove("active");
-            hamburger.textContent = "☰";
-          }
+          navLinks.classList.remove("active", "open");
+          hamburger.classList.remove("active");
+          hamburger.setAttribute("aria-expanded", "false");
         });
+      });
+
+      // Close menu when Escape is pressed
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          navLinks.classList.remove("active", "open");
+          hamburger.classList.remove("active");
+          hamburger.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      // Close menu when switching to desktop width
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 1024) {
+          navLinks.classList.remove("active", "open");
+          hamburger.classList.remove("active");
+          hamburger.setAttribute("aria-expanded", "false");
+        }
       });
     }
 
